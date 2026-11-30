@@ -7,5 +7,10 @@ pipeline {
                 git branch: 'main', url: 'https://github.com/giri-199/abc.git'
             }
         }
+        stage ('build') {
+            steps {
+                sh 'mvn clean install'
+            }
+        }
     }
 }
