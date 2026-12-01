@@ -1,16 +1,60 @@
 pipeline {
+
     agent any
 
     stages {
-        stage('checkout') {
+
+        stage('Checkout') {
+
             steps {
-                git branch: 'main', url: 'https://github.com/giri-199/abc.git'
+
+                git branch: 'main', url: 'https://github.com/Shivani132000/shiv.git'
+
             }
+
         }
-        stage ('build') {
-            steps {
-                sh 'mvn clean install'
-            }
-        }
+
     }
+
 }
+
+GitHub - Shivani132000/shiv
+Contribute to Shivani132000/shiv development by creating an account on GitHub.
+ 
+pipeline {
+
+    agent any
+
+    stages {
+
+        stage('checkout') {
+
+            steps {
+
+               git branch: 'main', url: 'https://github.com/giri-199/abc.git'
+
+            }
+
+        }
+
+        stage ('build') {
+
+            steps {
+
+                dir('web-calculator-main'){
+
+                    sh 'mvn clean install'
+
+                }
+
+            }
+
+        }
+
+    }
+
+}
+
+GitHub - Shivani132000/shiv
+Contribute to Shivani132000/shiv development by creating an account on GitHub.
+ 
