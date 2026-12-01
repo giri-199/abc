@@ -4,29 +4,6 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
-
-            steps {
-
-                git branch: 'main', url: 'https://github.com/Shivani132000/shiv.git'
-
-            }
-
-        }
-
-    }
-
-}
-
-GitHub - Shivani132000/shiv
-Contribute to Shivani132000/shiv development by creating an account on GitHub.
- 
-pipeline {
-
-    agent any
-
-    stages {
-
         stage('checkout') {
 
             steps {
