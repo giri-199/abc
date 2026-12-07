@@ -1,33 +1,47 @@
-pipeline {
 
+pipeline {
     agent any
+
+    tools {
+        maven 'maven'
+    }
 
     stages {
 
-        stage('checkout') {
-
+        stage('scm') {
             steps {
-
-               git branch: 'main', url: 'https://github.com/giri-199/abc.git'
-
+                git branch: 'main',
+                    url: 'https://github.com/giri-199/abc.git'
             }
-
         }
 
-        stage ('build') {
-
+        stage('build') {
             steps {
-
-                dir('web-calculator-main'){
-
-                    sh 'mvn clean install'
-
+                dir('web-calculator-main') {
+                    sh 'mvn clean package'
                 }
-
             }
-
         }
 
-    }
+        stage('sonar-test') {
+            steps {
+                dir('web-calculator-main') {
+                    withSonarQubeEnv(
+                        installationName: 'sonar',
+                        credentialsId: 'sonar-token'
+                    ) {
+                        sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar'
+                    }
+                }
+            }
+        }
 
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 1, unit: 'HOURS') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
+    }
 }
